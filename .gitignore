@@ -4,3 +4,10 @@ out/
 *.log
 .env*
 !.env.example
+*.tsbuildinfo
+
+test-results/
+playwright-report/
+blob-report/
+
+screenshots/
