@@ -73,7 +73,13 @@ export function Story({ locale }: { locale: Locale }) {
               <h3 className="mt-4 font-display text-xl font-bold text-foreground">
                 {t(locale, title)}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              <p
+                className={
+                  body === "story.value.nafas.body"
+                    ? "mt-2 font-body text-[15px] font-medium leading-relaxed text-foreground/85 sm:text-base"
+                    : "mt-2 font-body text-[15px] leading-relaxed text-muted-foreground"
+                }
+              >
                 {t(locale, body)}
               </p>
             </div>

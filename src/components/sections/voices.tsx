@@ -1,10 +1,30 @@
 import Link from "next/link";
-import { Quote, ThumbsUp } from "lucide-react";
 import { YouTubeIcon } from "@/components/ui/youtube-icon";
 import { comments, featuredVideos } from "@/lib/content";
 import { formatLikes, formatNumber } from "@/lib/format";
 import { localePath, t, type Locale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/sections/section-heading";
+
+const AVATAR_TINTS = [
+  "bg-primary/15 text-primary",
+  "bg-saffron/25 text-primary",
+  "bg-secondary text-secondary-foreground",
+  "bg-ember/15 text-primary",
+  "bg-saffron/15 text-primary",
+];
+
+function tintForHandle(handle: string): string {
+  let hash = 0;
+  for (let index = 0; index < handle.length; index += 1) {
+    hash = (hash * 31 + handle.charCodeAt(index)) >>> 0;
+  }
+  return AVATAR_TINTS[hash % AVATAR_TINTS.length];
+}
+
+function initialForHandle(handle: string): string {
+  return handle.replace(/^@/, "").trim().charAt(0).toUpperCase() || "?";
+}
 
 export function Voices({ locale }: { locale: Locale }) {
   const topVideo = featuredVideos(undefined, 1)[0];
@@ -17,33 +37,69 @@ export function Voices({ locale }: { locale: Locale }) {
           title={t(locale, "section.voices.title")}
         />
 
-        <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
+        <div
+          data-testid="voices-strip"
+          className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:block sm:columns-2 sm:gap-5 sm:overflow-visible sm:pb-0 lg:columns-3"
+        >
           {comments.map((comment, index) => (
             <figure
               key={`${comment.author}-${index}`}
-              className="mb-5 break-inside-avoid rounded-2xl border border-border/70 bg-background p-6 shadow-sm"
+              className={cn(
+                "group relative w-[82%] shrink-0 snap-start break-inside-avoid overflow-hidden rounded-3xl border border-border/70 bg-gradient-to-b from-card to-card/60 p-5 shadow-sm transition-transform duration-300 hover:-translate-y-0.5 hover:shadow-warm sm:mb-5 sm:w-auto",
+              )}
             >
-              <Quote
-                className="size-6 text-saffron rtl:-scale-x-100"
+              <svg
+                viewBox="0 0 32 32"
+                className="pointer-events-none absolute end-3 top-16 size-16 text-saffron/15"
                 aria-hidden="true"
-              />
-              <blockquote className="mt-3 text-base leading-relaxed text-foreground">
+              >
+                <path
+                  fill="currentColor"
+                  d="M12.6 6.4C8.4 9 6 12.4 6 16.5c0 3.6 2.1 6.1 5.2 6.1 2.7 0 4.7-2 4.7-4.6 0-2.5-1.7-4.3-4-4.3-.4 0-.8.1-1.1.2.5-2.1 2.1-4.1 4.2-5.5l-2.4-2Zm12.2 0C20.6 9 18.2 12.4 18.2 16.5c0 3.6 2.1 6.1 5.2 6.1 2.7 0 4.7-2 4.7-4.6 0-2.5-1.7-4.3-4-4.3-.4 0-.8.1-1.1.2.5-2.1 2.1-4.1 4.2-5.5l-2.4-2Z"
+                />
+              </svg>
+
+              <header className="relative flex items-center gap-3">
+                <span
+                  className={cn(
+                    "inline-flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold",
+                    tintForHandle(comment.author),
+                  )}
+                  aria-hidden="true"
+                >
+                  {initialForHandle(comment.author)}
+                </span>
+                <div className="min-w-0">
+                  <p
+                    className="truncate font-mono text-[13px] font-medium text-foreground"
+                    dir="ltr"
+                  >
+                    {comment.author}
+                  </p>
+                  <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-background/70 px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+                    <YouTubeIcon className="size-3 text-primary" />
+                    {t(locale, "common.youtube")}
+                  </span>
+                </div>
+              </header>
+
+              <blockquote className="relative z-10 mt-4 line-clamp-6 text-[15px] leading-relaxed text-foreground/90 sm:text-base">
                 {comment.text}
               </blockquote>
-              <figcaption className="mt-4 flex items-center justify-between gap-3 border-t border-border/70 pt-3 text-sm">
-                <span className="font-medium text-muted-foreground" dir="ltr">
-                  {comment.author}
-                </span>
+
+              <div className="relative z-10 mt-5 flex items-center justify-between gap-3">
                 <span
-                  className="inline-flex items-center gap-1 text-muted-foreground"
+                  className="inline-flex items-center gap-1 rounded-full bg-background/70 px-2.5 py-1 text-xs font-medium text-muted-foreground ring-1 ring-border/60"
                   aria-label={formatLikes(comment.likes, locale)}
                 >
-                  <ThumbsUp className="size-3.5" aria-hidden="true" />
+                  <span className="text-primary" aria-hidden="true">
+                    ♥
+                  </span>
                   <span className="tabular-nums">
                     {formatNumber(comment.likes)}
                   </span>
                 </span>
-              </figcaption>
+              </div>
             </figure>
           ))}
         </div>
