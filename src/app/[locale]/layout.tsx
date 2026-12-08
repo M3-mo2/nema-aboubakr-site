@@ -11,24 +11,25 @@ import { SITE_URL } from "@/lib/seo";
 import "../globals.css";
 
 const arefRuqaa = Aref_Ruqaa({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "700"],
+  subsets: ["arabic"],
+  weight: ["700"],
   variable: "--font-ar-display",
-  display: "swap",
+  display: "fallback",
 });
 
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-body",
   display: "swap",
+  preload: false,
 });
 
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-en-display",
-  display: "swap",
-  axes: ["SOFT", "WONK"],
+  display: "fallback",
+  preload: false,
 });
 
 const themeScript = `(function(){try{var s=localStorage.getItem('theme');var d=s==='dark'||((s===null||s==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);var e=document.documentElement;e.classList.toggle('dark',d);e.style.colorScheme=d?'dark':'light';}catch(e){}})();`;

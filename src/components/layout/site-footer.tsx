@@ -17,7 +17,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           >
             <Image
               src={channel.avatar}
-              alt={channel.name[locale]}
+              alt=""
               width={44}
               height={44}
               className="size-11 rounded-full border border-border object-cover"

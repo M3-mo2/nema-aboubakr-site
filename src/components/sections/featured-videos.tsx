@@ -13,12 +13,11 @@ export function FeaturedVideos({ locale }: { locale: Locale }) {
         title={t(locale, "section.featured.title")}
       />
       <div className="grid gap-6 md:grid-cols-3">
-        {featured.map((video, index) => (
+        {featured.map((video) => (
           <VideoCard
             key={video.id}
             video={video}
             locale={locale}
-            priority={index === 0}
             className="h-full"
           />
         ))}

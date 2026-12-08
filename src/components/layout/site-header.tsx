@@ -40,11 +40,10 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         >
           <Image
             src={channel.avatar}
-            alt={channel.name[locale]}
+            alt=""
             width={38}
             height={38}
             className="size-9 rounded-full border border-border object-cover"
-            priority
           />
           <span className="font-display text-lg font-bold leading-none text-foreground">
             {t(locale, "site.name")}

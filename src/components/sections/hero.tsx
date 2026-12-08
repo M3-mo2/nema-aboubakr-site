@@ -27,15 +27,20 @@ export function Hero({ locale }: { locale: Locale }) {
       data-testid="hero"
       className="relative overflow-hidden border-b border-border/70"
     >
-      <div className="absolute inset-0 -z-10">
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div
+          className="absolute inset-0 bg-gradient-to-br from-secondary/70 via-background to-background"
+          aria-hidden="true"
+        />
         <Image
           src={channel.banner}
           alt=""
           fill
-          priority
           sizes="100vw"
+          quality={45}
+          loading="lazy"
           aria-hidden="true"
-          className="object-cover object-center opacity-25 dark:opacity-20"
+          className="hidden object-cover object-center opacity-25 md:block dark:opacity-20"
         />
         <div
           className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/85 to-background"
@@ -56,7 +61,6 @@ export function Hero({ locale }: { locale: Locale }) {
               alt={channel.name[locale]}
               width={72}
               height={72}
-              priority
               className="size-[72px] rounded-full border-2 border-background object-cover shadow-warm ring-2 ring-primary/25"
             />
             <p className="text-sm font-medium text-muted-foreground" dir="ltr">
