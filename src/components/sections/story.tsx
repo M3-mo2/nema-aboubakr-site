@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Flame, Heart, Leaf } from "lucide-react";
+import { Flame, Heart, Leaf, Quote } from "lucide-react";
 import { channel } from "@/lib/content";
 import { t, type Locale, type MessageKey } from "@/lib/i18n";
 import { SectionHeading } from "@/components/sections/section-heading";
@@ -27,19 +27,23 @@ export function Story({ locale }: { locale: Locale }) {
     locale === "ar" ? channel.descriptionAr : channel.descriptionEn;
 
   return (
-    <section className="border-y border-border/70 bg-card/50">
+    <section className="relative border-y border-border/40">
       <div className="section-shell py-16 sm:py-20">
         <SectionHeading
           eyebrow={t(locale, "section.story.subtitle")}
           title={t(locale, "section.story.title")}
         />
 
-        <figure className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-background p-8 shadow-warm sm:p-12">
+        <figure className="glass relative overflow-hidden rounded-[28px] p-8 sm:p-12">
           <div
             className="absolute -end-10 -top-10 size-48 rounded-full bg-saffron/20 blur-3xl"
             aria-hidden="true"
           />
-          <blockquote className="relative font-display text-xl leading-relaxed text-foreground sm:text-2xl sm:leading-relaxed">
+          <Quote
+            className="pointer-events-none absolute -top-4 end-2 size-28 text-saffron/[0.08] rtl:-scale-x-100"
+            aria-hidden="true"
+          />
+          <blockquote className="relative font-body text-[24px] font-semibold leading-[1.6] text-foreground">
             {description}
           </blockquote>
           <figcaption className="relative mt-6 flex items-center gap-3">
@@ -65,7 +69,7 @@ export function Story({ locale }: { locale: Locale }) {
           {VALUES.map(({ icon: Icon, title, body }) => (
             <div
               key={title}
-              className="rounded-2xl border border-border/70 bg-background p-6 shadow-sm"
+              className="rounded-[24px] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-6 shadow-sm"
             >
               <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Icon className="size-5" aria-hidden="true" />

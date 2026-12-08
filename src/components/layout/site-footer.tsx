@@ -8,7 +8,7 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   return (
-    <footer className="mt-20 border-t border-border/70 bg-card/60">
+    <footer className="relative z-10 mt-20 border-t border-[color:var(--glass-border)] bg-[color:var(--glass-bg)]">
       <div className="section-shell grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
           <Link
@@ -79,7 +79,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           </div>
         </div>
       </div>
-      <div className="border-t border-border/70">
+      <div className="border-t border-[color:var(--glass-border)]">
         <div className="section-shell flex flex-col items-start justify-between gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {t(locale, "site.name")}.{" "}

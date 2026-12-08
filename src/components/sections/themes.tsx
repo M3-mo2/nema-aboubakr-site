@@ -23,7 +23,7 @@ export function Themes({ locale }: { locale: Locale }) {
             href={`${localePath(locale, "/videos")}?theme=${encodeURIComponent(
               theme,
             )}`}
-            className="group inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-5 py-3 text-base font-medium text-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:bg-secondary/70 hover:shadow-warm"
+            className="glass group inline-flex items-center gap-2 rounded-full px-5 py-3 text-base font-medium text-foreground shadow-sm transition-[transform,box-shadow,background-color] duration-[220ms] ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 hover:border-saffron/60 hover:bg-[color:var(--glass-highlight)] hover:shadow-warm"
           >
             {t(locale, themeMessageKey(theme))}
             <ArrowUpRight

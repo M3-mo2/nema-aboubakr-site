@@ -60,7 +60,7 @@ export default async function AboutPage({ params }: PageProps) {
   return (
     <div className="section-shell py-12 sm:py-16">
       <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-        <header>
+        <header className="glass rounded-[34px] p-6 sm:p-8">
           <p className="eyebrow">{t(locale, "about.subtitle")}</p>
           <h1 className="mt-4 font-display text-4xl font-bold leading-tight text-foreground sm:text-5xl">
             {t(locale, "about.title")}
@@ -91,7 +91,7 @@ export default async function AboutPage({ params }: PageProps) {
             className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-saffron/40 via-primary/20 to-transparent blur-2xl"
             aria-hidden="true"
           />
-          <div className="rounded-[2rem] border border-border/70 bg-card p-6 shadow-warm">
+          <div className="glass rounded-[28px] p-6 shadow-glass">
             <Image
               src={channel.banner}
               alt={channel.name[locale]}
@@ -117,7 +117,7 @@ export default async function AboutPage({ params }: PageProps) {
               </div>
             </div>
             <dl className="mt-5 grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-xl bg-secondary/60 p-2">
+              <div className="rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-2">
                 <dd className="font-display text-lg font-bold tabular-nums">
                   {channel.subscribersLabel}
                 </dd>
@@ -125,7 +125,7 @@ export default async function AboutPage({ params }: PageProps) {
                   {t(locale, "stats.subscribers")}
                 </dt>
               </div>
-              <div className="rounded-xl bg-secondary/60 p-2">
+              <div className="rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-2">
                 <dd className="font-display text-lg font-bold tabular-nums">
                   {channel.videoCount}
                 </dd>
@@ -133,7 +133,7 @@ export default async function AboutPage({ params }: PageProps) {
                   {t(locale, "stats.videos")}
                 </dt>
               </div>
-              <div className="rounded-xl bg-secondary/60 p-2">
+              <div className="rounded-xl border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-2">
                 <dd className="font-display text-lg font-bold tabular-nums">
                   {videos.length}
                 </dd>
@@ -157,7 +157,7 @@ export default async function AboutPage({ params }: PageProps) {
           {VALUES.map(({ icon: Icon, title, body }) => (
             <div
               key={title}
-              className="rounded-2xl border border-border/70 bg-card/70 p-6 shadow-sm"
+              className="rounded-[24px] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-6 shadow-sm"
             >
               <span className="inline-flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Icon className="size-5" aria-hidden="true" />
@@ -187,7 +187,7 @@ export default async function AboutPage({ params }: PageProps) {
               href={`${localePath(locale, "/videos")}?theme=${encodeURIComponent(
                 theme,
               )}`}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-2.5 text-sm font-medium transition-colors hover:bg-secondary/70"
+              className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[transform,background-color] duration-[220ms] ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 hover:border-saffron/60 hover:bg-[color:var(--glass-highlight)]"
             >
               {t(locale, themeMessageKey(theme))}
             </Link>
@@ -195,11 +195,11 @@ export default async function AboutPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="mt-16 rounded-[2rem] bg-primary px-6 py-12 text-center text-primary-foreground shadow-lift sm:px-12">
-        <h2 className="font-display text-3xl font-bold">
+      <section className="glass relative mt-16 overflow-hidden rounded-[34px] px-6 py-12 text-center shadow-lift sm:px-12">
+        <h2 className="font-display text-3xl font-bold text-foreground">
           {t(locale, "about.join")}
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-primary-foreground/90">
+        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
           {t(locale, "section.cta.body")}
         </p>
         <div className="mt-6">

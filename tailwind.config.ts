@@ -52,19 +52,30 @@ const config: Config = {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        glass: "var(--radius-glass)",
+        hero: "var(--radius-glass-hero)",
+        pill: "999px",
       },
       boxShadow: {
         warm: "0 18px 45px -20px hsl(var(--ember) / 0.35)",
         lift: "0 24px 60px -24px hsl(var(--ember) / 0.45)",
+        glass: "var(--glass-shadow)",
       },
       keyframes: {
         "fade-up": {
           from: { opacity: "0", transform: "translateY(12px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        "ambient-drift": {
+          "0%": { transform: "translate3d(-2%, -1%, 0)" },
+          "50%": { transform: "translate3d(2%, 1.5%, 0)" },
+          "100%": { transform: "translate3d(-2%, -1%, 0)" },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.6s ease-out both",
+        "ambient-drift":
+          "ambient-drift 40s cubic-bezier(.2,.8,.2,1) infinite",
       },
     },
   },

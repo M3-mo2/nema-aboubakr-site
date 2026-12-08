@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import { Aref_Ruqaa, Fraunces, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { AmbientMesh } from "@/components/layout/ambient-mesh";
 import { Providers } from "@/components/providers";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -81,12 +82,13 @@ export default async function LocaleLayout({
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: themeScript }}
         />
+        <AmbientMesh />
         <Providers>
           <a href="#main" className="skip-link">
             {t(locale, "nav.skip")}
           </a>
           <SiteHeader locale={locale} />
-          <main id="main" tabIndex={-1}>
+          <main id="main" tabIndex={-1} className="relative z-10">
             {children}
           </main>
           <SiteFooter locale={locale} />

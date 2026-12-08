@@ -36,7 +36,7 @@ export function SectionHeading({
       {action ? (
         <Link
           href={action.href}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-background/60 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary/70"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] px-4 py-2 text-sm font-medium text-foreground transition-[transform,background-color] duration-[220ms] ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 hover:bg-[color:var(--glass-highlight)]"
         >
           {action.label}
           <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
