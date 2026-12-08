@@ -50,25 +50,25 @@ export function VideoCard({
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent"
             aria-hidden="true"
           />
-          <span className="absolute bottom-3 start-3 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-xs font-medium text-white tabular-nums">
+          <span className="glass-pill absolute bottom-3 start-3 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-foreground tabular-nums">
             {formatDuration(video.duration)}
           </span>
           <span
             className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100"
             aria-hidden="true"
           >
-            <span className="inline-flex size-14 items-center justify-center rounded-full bg-background/90 text-primary shadow-warm">
+            <span className="glass inline-flex size-14 items-center justify-center rounded-full border-white/60 bg-white/70 text-primary shadow-[inset_0_1px_0_rgb(255_255_255/0.85),inset_0_0_18px_rgb(255_255_255/0.5)] transition-transform duration-300 group-hover:scale-[1.06] dark:border-white/20 dark:bg-white/20">
               <Play className="size-6 translate-x-0 rtl:-scale-x-100" />
             </span>
           </span>
         </div>
-        <div className="space-y-2 p-4">
+        <div data-testid="video-card-body" className="space-y-2 p-4">
           <h3 className="line-clamp-2 font-display text-lg font-semibold leading-snug text-foreground">
             {title}
           </h3>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
             {video.views != null ? (
-              <span className="inline-flex items-center gap-1">
+              <span className="glass-pill inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium tabular-nums">
                 <Eye className="size-3.5" aria-hidden="true" />
                 {formatViews(video.views, locale)}
               </span>

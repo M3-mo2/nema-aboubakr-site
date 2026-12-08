@@ -39,7 +39,7 @@ export function LanguageSwitch({
       aria-label={`${t(locale, "lang.switch")}: ${t(locale, `lang.${target}`)}`}
       title={t(locale, "lang.switch")}
       className={cn(
-        "inline-flex h-10 items-center justify-center gap-2 rounded-full border border-border/80 bg-background/60 px-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "glass-pill inline-flex h-10 items-center justify-center gap-2 px-3 text-sm font-medium text-foreground transition-colors hover:bg-[color:var(--glass-highlight)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         !showLabel && "w-10 px-0",
         className,
       )}

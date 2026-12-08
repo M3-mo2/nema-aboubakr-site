@@ -77,7 +77,7 @@ export function Hero({ locale }: { locale: Locale }) {
               >
                 {channel.handle}
               </p>
-              <p className="eyebrow mt-2">
+              <p className="eyebrow glass mt-2">
                 <Sparkles className="size-4" aria-hidden="true" />
                 {t(locale, "hero.eyebrow")}
               </p>
@@ -150,13 +150,16 @@ export function Hero({ locale }: { locale: Locale }) {
             ))}
           </div>
 
-          <dl className="mt-5 grid grid-cols-3 overflow-hidden rounded-2xl border border-border/70 bg-card/70 shadow-sm backdrop-blur sm:mt-6">
+          <dl
+            data-testid="hero-stats"
+            className="glass mt-5 grid h-14 grid-cols-3 overflow-hidden rounded-2xl sm:mt-6"
+          >
             {stats.map((stat, index) => (
               <div
                 key={stat.label}
                 className={cn(
-                  "px-2 py-3 text-center",
-                  index > 0 && "border-s border-border/70",
+                  "flex h-full flex-col items-center justify-center px-2 text-center",
+                  index > 0 && "border-s border-[color:var(--glass-border)]",
                 )}
               >
                 <dd className="font-display text-xl font-bold tabular-nums text-foreground sm:text-2xl">
@@ -175,7 +178,7 @@ export function Hero({ locale }: { locale: Locale }) {
             className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-saffron/40 via-primary/20 to-transparent blur-2xl"
             aria-hidden="true"
           />
-          <figure className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-card/85 p-7 shadow-warm backdrop-blur">
+          <figure className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-card p-7 shadow-warm">
             <Quote
               className="pointer-events-none absolute -top-2 start-2 size-24 text-saffron/20 rtl:-scale-x-100"
               aria-hidden="true"

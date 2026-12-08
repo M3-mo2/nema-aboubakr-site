@@ -56,6 +56,8 @@ const config: Config = {
       boxShadow: {
         warm: "0 18px 45px -20px hsl(var(--ember) / 0.35)",
         lift: "0 24px 60px -24px hsl(var(--ember) / 0.45)",
+        gloss: "inset 0 1px 0 rgb(255 255 255 / 0.4)",
+        glow: "inset 0 1px 0 rgb(255 255 255 / 0.45), 0 16px 34px -16px hsl(var(--ember) / 0.55)",
       },
       keyframes: {
         "fade-up": {

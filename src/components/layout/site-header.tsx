@@ -24,6 +24,14 @@ const NAV: { key: MessageKey; path: string }[] = [
 export function SiteHeader({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const isActive = (path: string) => {
     const href = localePath(locale, path);
@@ -32,8 +40,14 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/65">
-      <div className="section-shell flex h-16 items-center justify-between gap-3">
+    <header
+      data-testid="site-header"
+      className={cn(
+        "glass sticky top-0 z-50 border-x-0 border-t-0 border-b transition-[height] duration-300 ease-out",
+        scrolled ? "h-[52px]" : "h-16",
+      )}
+    >
+      <div className="section-shell flex h-full items-center justify-between gap-3">
         <Link
           href={localePath(locale)}
           className="flex items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -108,7 +122,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       {open ? (
         <div
           id="mobile-nav"
-          className="border-t border-border/70 bg-background md:hidden"
+          className="absolute inset-x-0 top-full border-t border-border/70 bg-background shadow-warm md:hidden"
         >
           <nav
             aria-label={t(locale, "nav.menu")}

@@ -102,10 +102,10 @@ export function VideosExplorer({
                 onClick={() => updateTheme("")}
                 aria-pressed={theme === ""}
                 className={cn(
-                  "rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
+                  "glass-pill px-3.5 py-1.5 text-sm font-medium transition-colors",
                   theme === ""
                     ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-background text-foreground hover:bg-secondary/70",
+                    : "text-foreground hover:bg-[color:var(--glass-highlight)]",
                 )}
               >
                 {t(locale, "videos.filter.all")}
@@ -117,10 +117,10 @@ export function VideosExplorer({
                   onClick={() => updateTheme(item)}
                   aria-pressed={theme === item}
                   className={cn(
-                    "rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
+                    "glass-pill px-3.5 py-1.5 text-sm font-medium transition-colors",
                     theme === item
                       ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-background text-foreground hover:bg-secondary/70",
+                      : "text-foreground hover:bg-[color:var(--glass-highlight)]",
                   )}
                 >
                   {t(locale, themeMessageKey(item))}
