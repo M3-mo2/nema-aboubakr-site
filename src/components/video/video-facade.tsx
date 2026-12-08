@@ -16,7 +16,7 @@ export function VideoFacade({ video, locale }: VideoFacadeProps) {
   const title = videoTitle(video, locale);
 
   return (
-    <div className="relative aspect-video overflow-hidden rounded-[20px] border border-[color:var(--glass-border)] bg-black shadow-lift">
+    <div className="relative aspect-video overflow-hidden rounded-2xl border border-border bg-black shadow-lift">
       {active ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
@@ -45,7 +45,7 @@ export function VideoFacade({ video, locale }: VideoFacadeProps) {
             data-testid="embed-play"
             onClick={() => setActive(true)}
             aria-label={`${t(locale, "video.play")}: ${title}`}
-            className="group absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-[20px] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            className="group absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black"
           >
             <span className="inline-flex size-20 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-warm transition-transform duration-300 group-hover:scale-110">
               <Play className="size-8 rtl:-scale-x-100" aria-hidden="true" />

@@ -145,7 +145,7 @@ export default async function VideoPage({ params }: PageProps) {
             </Button>
           </div>
 
-          <section className="glass mt-8 rounded-[28px] p-6">
+          <section className="mt-8 rounded-2xl border border-border/70 bg-card/70 p-6">
             <div className="flex items-center gap-3">
               <Image
                 src={channel.avatar}

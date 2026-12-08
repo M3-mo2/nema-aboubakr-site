@@ -30,7 +30,7 @@ export function Voices({ locale }: { locale: Locale }) {
   const topVideo = featuredVideos(undefined, 1)[0];
 
   return (
-    <section className="relative border-y border-border/40">
+    <section className="border-y border-border/70 bg-card/50">
       <div className="section-shell py-16 sm:py-20">
         <SectionHeading
           eyebrow={t(locale, "section.voices.subtitle")}
@@ -45,12 +45,12 @@ export function Voices({ locale }: { locale: Locale }) {
             <figure
               key={`${comment.author}-${index}`}
               className={cn(
-                "glass voice-card group relative w-[82%] shrink-0 snap-start break-inside-avoid overflow-hidden rounded-[28px] p-5 transition-[transform,box-shadow] duration-[220ms] ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 hover:shadow-warm sm:mb-5 sm:w-auto",
+                "group relative w-[82%] shrink-0 snap-start break-inside-avoid overflow-hidden rounded-3xl border border-border/70 bg-gradient-to-b from-card to-card/60 p-5 shadow-sm transition-transform duration-300 hover:-translate-y-0.5 hover:shadow-warm sm:mb-5 sm:w-auto",
               )}
             >
               <svg
                 viewBox="0 0 32 32"
-                className="pointer-events-none absolute end-3 top-16 size-16 text-saffron/20 blur-[0.5px]"
+                className="pointer-events-none absolute end-3 top-16 size-16 text-saffron/15"
                 aria-hidden="true"
               >
                 <path
@@ -108,7 +108,7 @@ export function Voices({ locale }: { locale: Locale }) {
           <div className="mt-6">
             <Link
               href={localePath(locale, `/videos/${topVideo.id}`)}
-              className="inline-flex items-center gap-2 rounded-full border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] px-4 py-2 text-sm font-medium text-foreground transition-[transform,background-color] duration-[220ms] ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 hover:bg-[color:var(--glass-highlight)]"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary/70"
             >
               <YouTubeIcon className="size-4 text-primary" />
               {t(locale, "section.voices.link")}

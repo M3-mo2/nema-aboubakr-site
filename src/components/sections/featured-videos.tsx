@@ -18,7 +18,6 @@ export function FeaturedVideos({ locale }: { locale: Locale }) {
             key={video.id}
             video={video}
             locale={locale}
-            featured
             className="h-full"
           />
         ))}

@@ -56,7 +56,7 @@ export function VideosExplorer({
 
   return (
     <div>
-      <div className="rounded-[28px] border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-4 shadow-glass sm:p-6">
+      <div className="rounded-3xl border border-border/70 bg-card/70 p-4 shadow-sm sm:p-6">
         <div className="flex flex-col gap-4">
           <div>
             <label
@@ -77,7 +77,7 @@ export function VideosExplorer({
                 value={query}
                 onChange={(event) => updateQuery(event.target.value)}
                 placeholder={t(locale, "videos.search.placeholder")}
-                className="h-12 w-full rounded-full border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] ps-11 pe-11 text-base text-foreground shadow-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
+                className="h-12 w-full rounded-full border border-border bg-background ps-11 pe-11 text-base text-foreground shadow-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40"
               />
               {query ? (
                 <button
@@ -104,8 +104,8 @@ export function VideosExplorer({
                 className={cn(
                   "rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
                   theme === ""
-                    ? "border-saffron bg-[color:var(--glass-highlight)] text-foreground ring-1 ring-saffron/40"
-                    : "border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] text-foreground hover:bg-[color:var(--glass-highlight)]",
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-background text-foreground hover:bg-secondary/70",
                 )}
               >
                 {t(locale, "videos.filter.all")}
@@ -119,8 +119,8 @@ export function VideosExplorer({
                   className={cn(
                     "rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
                     theme === item
-                      ? "border-saffron bg-[color:var(--glass-highlight)] text-foreground ring-1 ring-saffron/40"
-                      : "border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] text-foreground hover:bg-[color:var(--glass-highlight)]",
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-background text-foreground hover:bg-secondary/70",
                   )}
                 >
                   {t(locale, themeMessageKey(item))}
@@ -129,7 +129,7 @@ export function VideosExplorer({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[color:var(--glass-border)] pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
             <p
               data-testid="result-count"
               data-count={filtered.length}
@@ -156,7 +156,7 @@ export function VideosExplorer({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-12 rounded-[28px] border border-dashed border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] p-10 text-center">
+        <div className="mt-12 rounded-3xl border border-dashed border-border bg-card/50 p-10 text-center">
           <h2 className="font-display text-2xl font-bold">
             {t(locale, "videos.empty.title")}
           </h2>

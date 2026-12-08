@@ -25,7 +25,7 @@ for (const view of views) {
     const page = await context.newPage();
     await page.goto(`${base}/ar`, { waitUntil: "networkidle" });
     await page.waitForTimeout(1200);
-    const file = resolve(outDir, `glass-${view.name}-${scheme}.png`);
+    const file = resolve(outDir, `home-${view.name}-${scheme}.png`);
     await page.screenshot({ path: file, fullPage: true });
     console.log(file);
     await context.close();

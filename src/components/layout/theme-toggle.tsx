@@ -36,8 +36,8 @@ export function ThemeToggle({
       title={label}
       onClick={toggle}
       className={cn(
-        "inline-flex h-9 items-center justify-center gap-2 rounded-full border border-[color:var(--glass-border)] bg-[color:var(--glass-bg)] px-3 text-sm font-medium text-foreground transition-[transform,background-color] duration-[220ms] ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-0.5 hover:bg-[color:var(--glass-highlight)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        !showLabel && "w-9 px-0",
+        "inline-flex h-10 items-center justify-center gap-2 rounded-full border border-border/80 bg-background/60 px-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        !showLabel && "w-10 px-0",
         className,
       )}
     >
