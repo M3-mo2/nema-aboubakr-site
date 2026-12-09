@@ -20,11 +20,32 @@ describe("content data", () => {
     expect(videos.every((video) => video.id && video.title)).toBe(true);
   });
 
-  it("loads the real channel comments", () => {
-    expect(comments).toHaveLength(11);
-    expect(comments.every((comment) => comment.author && comment.text)).toBe(
-      true,
+  it("keeps only the gratitude voices in the allowlist", () => {
+    const gratitudeAuthors = [
+      "@abeeralzain3901",
+      "@LeilaLily-w4b",
+      "@smahsmah2528",
+      "@asd_allh",
+      "@AmalAbdallah-ss6jn",
+      "@badrashraf3329",
+      "@mero1-r9s",
+      "@savourysweet",
+      "@OmarEslam-nf3jv",
+    ];
+
+    expect(comments.map((comment) => comment.author)).toEqual(gratitudeAuthors);
+    expect(comments).toHaveLength(9);
+    expect(comments.map((comment) => comment.author)).not.toContain(
+      "@rosihm3319",
     );
+    expect(comments.map((comment) => comment.author)).not.toContain(
+      "@AHMEDNABAWY-n8z",
+    );
+
+    for (const comment of comments) {
+      expect(comment.text.trim().length).toBeGreaterThan(0);
+      expect(comment.likes).toBeGreaterThan(0);
+    }
   });
 
   it("sorts videos newest first, with undated videos last", () => {

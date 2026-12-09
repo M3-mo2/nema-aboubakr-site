@@ -28,6 +28,12 @@ for (const view of views) {
     const file = resolve(outDir, `touch-${view.name}-${scheme}.png`);
     await page.screenshot({ path: file, fullPage: true });
     console.log(file);
+
+    const cta = page.getByTestId("subscribe-cta");
+    await cta.scrollIntoViewIfNeeded();
+    const ctaFile = resolve(outDir, `cta-${view.name}-${scheme}.png`);
+    await cta.screenshot({ path: ctaFile });
+    console.log(ctaFile);
     await context.close();
   }
 }
