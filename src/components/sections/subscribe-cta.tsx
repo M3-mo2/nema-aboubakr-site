@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 
 export function SubscribeCta({ locale }: { locale: Locale }) {
   return (
-    <section className="section-shell py-16 sm:py-20">
-      <div className="relative overflow-hidden rounded-[2.5rem] bg-primary px-6 py-14 text-center text-primary-foreground shadow-lift sm:px-12 sm:py-20">
+    <section className="section-shell py-16 sm:py-20 cv-auto">
+      <div className="relative overflow-hidden rounded-[2.5rem] bg-primary px-6 py-14 text-center text-primary-foreground shadow-lift decor-contain sm:px-12 sm:py-20">
         <div
           className="paper-grain absolute inset-0 opacity-30"
           aria-hidden="true"

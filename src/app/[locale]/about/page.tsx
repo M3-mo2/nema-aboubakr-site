@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Flame, Heart, Leaf } from "lucide-react";
+import { Flame, Heart, Leaf } from "@/components/ui/icons";
 import { YouTubeIcon } from "@/components/ui/youtube-icon";
 import { channel, videos } from "@/lib/content";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, personStructuredData } from "@/lib/seo";
 import {
   isLocale,
   localePath,
@@ -56,9 +56,14 @@ export default async function AboutPage({ params }: PageProps) {
   const locale = raw;
   const description =
     locale === "ar" ? channel.descriptionAr : channel.descriptionEn;
+  const personJsonLd = personStructuredData();
 
   return (
     <div className="section-shell py-12 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
         <header>
           <p className="eyebrow">{t(locale, "about.subtitle")}</p>
@@ -86,7 +91,7 @@ export default async function AboutPage({ params }: PageProps) {
           </div>
         </header>
 
-        <div className="relative mx-auto w-full max-w-sm">
+        <div className="relative mx-auto w-full max-w-sm decor-contain">
           <div
             className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-saffron/40 via-primary/20 to-transparent blur-2xl"
             aria-hidden="true"
@@ -97,6 +102,7 @@ export default async function AboutPage({ params }: PageProps) {
               alt={channel.name[locale]}
               width={640}
               height={360}
+              sizes="(max-width: 1024px) 100vw, 384px"
               className="aspect-video w-full rounded-2xl border border-border object-cover"
             />
             <div className="mt-5 flex items-center gap-3">
@@ -105,6 +111,7 @@ export default async function AboutPage({ params }: PageProps) {
                 alt=""
                 width={56}
                 height={56}
+                sizes="56px"
                 className="size-14 rounded-full border border-border object-cover"
               />
               <div>
@@ -118,7 +125,7 @@ export default async function AboutPage({ params }: PageProps) {
             </div>
             <dl className="mt-5 grid grid-cols-3 gap-2 text-center">
               <div className="rounded-xl bg-secondary/60 p-2">
-                <dd className="font-display text-lg font-bold tabular-nums">
+                <dd className="font-display text-lg font-bold tabular-nums" dir="ltr">
                   {channel.subscribersLabel}
                 </dd>
                 <dt className="text-xs text-muted-foreground">
@@ -126,7 +133,7 @@ export default async function AboutPage({ params }: PageProps) {
                 </dt>
               </div>
               <div className="rounded-xl bg-secondary/60 p-2">
-                <dd className="font-display text-lg font-bold tabular-nums">
+                <dd className="font-display text-lg font-bold tabular-nums" dir="ltr">
                   {channel.videoCount}
                 </dd>
                 <dt className="text-xs text-muted-foreground">
@@ -134,7 +141,7 @@ export default async function AboutPage({ params }: PageProps) {
                 </dt>
               </div>
               <div className="rounded-xl bg-secondary/60 p-2">
-                <dd className="font-display text-lg font-bold tabular-nums">
+                <dd className="font-display text-lg font-bold tabular-nums" dir="ltr">
                   {videos.length}
                 </dd>
                 <dt className="text-xs text-muted-foreground">

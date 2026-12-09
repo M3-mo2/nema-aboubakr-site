@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Flame, Heart, Leaf } from "lucide-react";
+import { Flame, Heart, Leaf } from "@/components/ui/icons";
 import { channel } from "@/lib/content";
 import { t, type Locale, type MessageKey } from "@/lib/i18n";
 import { SectionHeading } from "@/components/sections/section-heading";
@@ -27,14 +27,14 @@ export function Story({ locale }: { locale: Locale }) {
     locale === "ar" ? channel.descriptionAr : channel.descriptionEn;
 
   return (
-    <section className="border-y border-border/70 bg-card/50">
+    <section className="border-y border-border/70 bg-card/50 cv-auto">
       <div className="section-shell py-16 sm:py-20">
         <SectionHeading
           eyebrow={t(locale, "section.story.subtitle")}
           title={t(locale, "section.story.title")}
         />
 
-        <figure className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-background p-8 shadow-warm sm:p-12">
+        <figure className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-background p-8 shadow-warm decor-contain sm:p-12">
           <div
             className="absolute -end-10 -top-10 size-48 rounded-full bg-saffron/20 blur-3xl"
             aria-hidden="true"
@@ -48,6 +48,7 @@ export function Story({ locale }: { locale: Locale }) {
               alt={channel.name[locale]}
               width={48}
               height={48}
+              sizes="48px"
               className="size-12 rounded-full border border-border object-cover"
             />
             <div>

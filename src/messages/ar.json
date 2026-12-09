@@ -54,6 +54,7 @@
   "videos.filter.label": "فلتر بالموضوع",
   "videos.filter.all": "كل المواضيع",
   "videos.results": "{count} نتيجة",
+  "videos.results.title": "نتائج الفيديوهات",
   "videos.empty.title": "مفيش نتائج مطابقة",
   "videos.empty.body": "جرّب كلمة تانية أو شوف كل الفيديوهات.",
   "videos.empty.link": "مش لاقي حاجة؟ دوّر في قناة نعمة",

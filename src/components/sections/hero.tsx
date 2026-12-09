@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Quote, Sparkles } from "lucide-react";
+import { ArrowRight, Quote, Sparkles } from "@/components/ui/icons";
 import { YouTubeIcon } from "@/components/ui/youtube-icon";
 import {
   channel,
@@ -11,6 +11,7 @@ import {
 import { localePath, t, type Locale } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { VideoThumbnail } from "@/components/video/video-thumbnail";
 
 const MONTAGE_ROTATION = ["-rotate-3", "rotate-0", "rotate-3"];
 
@@ -37,7 +38,7 @@ export function Hero({ locale }: { locale: Locale }) {
       data-testid="hero"
       className="relative overflow-hidden border-b border-border/70"
     >
-      <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      <div className="absolute inset-0 -z-10 overflow-hidden decor-contain" aria-hidden="true">
         <div className="absolute inset-0 bg-gradient-to-br from-secondary/70 via-background to-background" />
       </div>
 
@@ -51,8 +52,7 @@ export function Hero({ locale }: { locale: Locale }) {
           alt=""
           fill
           sizes="100vw"
-          quality={45}
-          loading="eager"
+          priority
           aria-hidden="true"
           className="object-cover object-center opacity-80 dark:opacity-55 md:opacity-25 md:dark:opacity-20"
         />
@@ -68,6 +68,7 @@ export function Hero({ locale }: { locale: Locale }) {
               alt={channel.name[locale]}
               width={80}
               height={80}
+              sizes="80px"
               className="size-20 shrink-0 rounded-full border-4 border-background object-cover shadow-warm ring-2 ring-primary/30"
             />
             <div className="min-w-0">
@@ -132,11 +133,12 @@ export function Hero({ locale }: { locale: Locale }) {
                   MONTAGE_ROTATION[index],
                 )}
               >
-                <Image
+                <VideoThumbnail
                   src={video.thumbnail}
                   alt=""
                   fill
                   sizes="128px"
+                  loading="lazy"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span
@@ -162,7 +164,10 @@ export function Hero({ locale }: { locale: Locale }) {
                   index > 0 && "border-s border-[color:var(--glass-border)]",
                 )}
               >
-                <dd className="font-display text-xl font-bold tabular-nums text-foreground sm:text-2xl">
+                <dd
+                  className="font-display text-xl font-bold tabular-nums text-foreground sm:text-2xl"
+                  dir="ltr"
+                >
                   {stat.value}
                 </dd>
                 <dt className="mt-0.5 text-[11px] leading-tight text-muted-foreground sm:text-xs">
@@ -173,7 +178,7 @@ export function Hero({ locale }: { locale: Locale }) {
           </dl>
         </div>
 
-        <div className="relative mx-auto hidden w-full max-w-sm md:block">
+        <div className="relative mx-auto hidden w-full max-w-sm decor-contain md:block">
           <div
             className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-saffron/40 via-primary/20 to-transparent blur-2xl"
             aria-hidden="true"
@@ -192,6 +197,7 @@ export function Hero({ locale }: { locale: Locale }) {
                 alt=""
                 width={40}
                 height={40}
+                sizes="40px"
                 className="size-10 rounded-full border border-border object-cover"
               />
               <div>

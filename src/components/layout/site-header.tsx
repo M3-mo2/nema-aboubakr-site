@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, X } from "@/components/ui/icons";
 import { YouTubeIcon } from "@/components/ui/youtube-icon";
 import channelData from "@/data/channel.json";
 import { localePath, t, type Locale, type MessageKey } from "@/lib/i18n";
@@ -25,6 +25,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
   const [scrolled, setScrolled] = React.useState(false);
+  const toggleRef = React.useRef<HTMLButtonElement>(null);
+  const menuRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -32,6 +34,45 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    const panel = menuRef.current;
+    if (!panel) return;
+
+    const focusable = () =>
+      Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.getClientRects().length > 0);
+
+    focusable()[0]?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        toggleRef.current?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = focusable();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   const isActive = (path: string) => {
     const href = localePath(locale, path);
@@ -57,6 +98,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             alt=""
             width={38}
             height={38}
+            sizes="44px"
             className="size-9 rounded-full border border-border object-cover"
           />
           <span className="font-display text-lg font-bold leading-none text-foreground">
@@ -103,8 +145,10 @@ export function SiteHeader({ locale }: { locale: Locale }) {
             </a>
           </Button>
           <button
+            ref={toggleRef}
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-full border border-border/80 bg-background/60 text-foreground md:hidden"
+            data-testid="mobile-menu-toggle"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-border/80 bg-background/60 text-foreground md:hidden"
             aria-label={t(locale, open ? "nav.close" : "nav.menu")}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -122,6 +166,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       {open ? (
         <div
           id="mobile-nav"
+          ref={menuRef}
+          data-testid="mobile-nav"
           className="absolute inset-x-0 top-full border-t border-border/70 bg-background shadow-warm md:hidden"
         >
           <nav

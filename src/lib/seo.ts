@@ -1,8 +1,27 @@
 import type { Metadata } from "next";
+import { channel } from "@/lib/content";
 import { localePath, type Locale } from "@/lib/i18n";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export function personStructuredData(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: channel.name.en,
+    alternateName: channel.name.ar,
+    url: channel.url,
+    image: channel.avatar,
+    description: channel.descriptionEn,
+    sameAs: [channel.url],
+    interactionStatistic: {
+      "@type": "InteractionCounter",
+      interactionType: "https://schema.org/SubscribeAction",
+      userInteractionCount: channel.subscribers,
+    },
+  };
+}
 
 interface SeoInput {
   locale: Locale;

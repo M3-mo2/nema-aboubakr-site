@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Eye } from "lucide-react";
+import { ArrowLeft, Clock, Eye } from "@/components/ui/icons";
 import { YouTubeIcon } from "@/components/ui/youtube-icon";
 import {
   channel,
@@ -102,7 +102,8 @@ export default async function VideoPage({ params }: PageProps) {
 
       <Link
         href={localePath(locale, "/videos")}
-        className="inline-flex items-center gap-2 rounded-full text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        data-testid="video-back"
+        className="inline-flex min-h-11 items-center gap-2 rounded-full px-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden="true" />
         {t(locale, "video.back")}
@@ -152,6 +153,7 @@ export default async function VideoPage({ params }: PageProps) {
                 alt={channel.name[locale]}
                 width={44}
                 height={44}
+                sizes="44px"
                 className="size-11 rounded-full border border-border object-cover"
               />
               <div>

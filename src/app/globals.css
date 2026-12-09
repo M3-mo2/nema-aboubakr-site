@@ -170,6 +170,24 @@
     background-color: var(--glass-pill-bg);
     box-shadow: inset 0 1px 0 var(--glass-highlight);
   }
+
+  /*
+   * Decorative ambient layers are kept inside their own paint containment so
+   * an offset blob can never extend the viewport or force a huge composited
+   * layer on iOS/Safari.
+   */
+  .decor-contain {
+    contain: paint;
+  }
+
+  /*
+   * Below-the-fold sections skip layout/paint work until they approach the
+   * viewport. `auto` lets the browser remember the real size once measured.
+   */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 640px;
+  }
 }
 
 @supports not (backdrop-filter: blur(1px)) {

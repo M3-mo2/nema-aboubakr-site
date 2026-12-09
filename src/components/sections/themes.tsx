@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "@/components/ui/icons";
 import { channel } from "@/lib/content";
 import {
   localePath,
@@ -11,7 +11,7 @@ import { SectionHeading } from "@/components/sections/section-heading";
 
 export function Themes({ locale }: { locale: Locale }) {
   return (
-    <section className="section-shell py-16 sm:py-20">
+    <section className="section-shell py-16 sm:py-20 cv-auto">
       <SectionHeading
         eyebrow={t(locale, "section.themes.subtitle")}
         title={t(locale, "section.themes.title")}

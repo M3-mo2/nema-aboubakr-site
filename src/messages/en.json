@@ -54,6 +54,7 @@
   "videos.filter.label": "Filter by theme",
   "videos.filter.all": "All themes",
   "videos.results": "{count} results",
+  "videos.results.title": "Video results",
   "videos.empty.title": "No matching recipes",
   "videos.empty.body": "Try another word or browse all videos.",
   "videos.empty.link": "Can't find it? Search Nema's channel",

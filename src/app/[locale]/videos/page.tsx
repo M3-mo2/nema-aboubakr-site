@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { videos } from "@/lib/content";
+import { channel, videos } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { isLocale, t, type Locale } from "@/lib/i18n";
 import { VideosExplorer } from "@/components/video/videos-explorer";
@@ -20,6 +20,7 @@ export async function generateMetadata({
     title: t(locale, "meta.videos.title"),
     description: t(locale, "meta.videos.description"),
     path: "/videos",
+    image: channel.banner,
   });
 }
 

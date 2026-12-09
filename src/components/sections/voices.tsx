@@ -30,7 +30,7 @@ export function Voices({ locale }: { locale: Locale }) {
   const topVideo = featuredVideos(undefined, 1)[0];
 
   return (
-    <section className="border-y border-border/70 bg-card/50">
+    <section className="border-y border-border/70 bg-card/50 cv-auto">
       <div className="section-shell py-16 sm:py-20">
         <SectionHeading
           eyebrow={t(locale, "section.voices.subtitle")}

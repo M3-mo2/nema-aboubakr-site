@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Eye, Play } from "lucide-react";
+import { Eye, Play } from "@/components/ui/icons";
 import {
   videoTitle,
   type Video,
@@ -8,6 +7,7 @@ import {
 import { formatDate, formatDuration, formatViews } from "@/lib/format";
 import { localePath, t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { VideoThumbnail } from "@/components/video/video-thumbnail";
 
 interface VideoCardProps {
   video: Video;
@@ -35,22 +35,24 @@ export function VideoCard({
     >
       <Link
         href={href}
+        aria-label={title}
         className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <div className="relative aspect-video overflow-hidden bg-muted">
-          <Image
+          <VideoThumbnail
             src={video.thumbnail}
-            alt={title}
+            alt=""
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             priority={priority}
+            loading={priority ? "eager" : "lazy"}
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/5 to-transparent"
             aria-hidden="true"
           />
-          <span className="glass-pill absolute bottom-3 start-3 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-foreground tabular-nums">
+          <span dir="ltr" className="glass-pill absolute bottom-3 start-3 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-foreground tabular-nums">
             {formatDuration(video.duration)}
           </span>
           <span
@@ -68,7 +70,7 @@ export function VideoCard({
           </h3>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
             {video.views != null ? (
-              <span className="glass-pill inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium tabular-nums">
+              <span dir="ltr" className="glass-pill inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium tabular-nums">
                 <Eye className="size-3.5" aria-hidden="true" />
                 {formatViews(video.views, locale)}
               </span>

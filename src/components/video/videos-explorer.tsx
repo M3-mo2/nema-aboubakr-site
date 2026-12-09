@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Search, X } from "lucide-react";
+import { Search, X } from "@/components/ui/icons";
 import {
   channel,
   filterByTheme,
@@ -82,9 +82,10 @@ export function VideosExplorer({
               {query ? (
                 <button
                   type="button"
+                  data-testid="video-search-clear"
                   onClick={() => updateQuery("")}
                   aria-label={t(locale, "videos.search.clear")}
-                  className="absolute end-2 top-1/2 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                  className="absolute end-1 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
                 >
                   <X className="size-4" aria-hidden="true" />
                 </button>
@@ -174,6 +175,7 @@ export function VideosExplorer({
         </div>
       ) : (
         <>
+          <h2 className="sr-only">{t(locale, "videos.results.title")}</h2>
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {shown.map((video) => (
               <VideoCard key={video.id} video={video} locale={locale} />

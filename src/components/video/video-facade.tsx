@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
-import { Play } from "lucide-react";
+import { Play } from "@/components/ui/icons";
 import { videoTitle, type Video } from "@/lib/content";
 import { t, type Locale } from "@/lib/i18n";
+import { VideoThumbnail } from "@/components/video/video-thumbnail";
 
 interface VideoFacadeProps {
   video: Video;
@@ -19,18 +19,18 @@ export function VideoFacade({ video, locale }: VideoFacadeProps) {
     <div className="relative aspect-video overflow-hidden rounded-2xl border border-border bg-black shadow-lift">
       {active ? (
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
+          src={`https://www.youtube-nocookie.com/embed/${video.id}?rel=0`}
           title={title}
           className="absolute inset-0 h-full w-full"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
           loading="lazy"
         />
       ) : (
         <>
-          <Image
+          <VideoThumbnail
             src={video.thumbnail}
-            alt={title}
+            alt=""
             fill
             sizes="(max-width: 1024px) 100vw, 60vw"
             priority

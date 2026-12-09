@@ -7,7 +7,7 @@ export function LatestVideos({ locale }: { locale: Locale }) {
   const latest = latestVideos(8);
 
   return (
-    <section className="section-shell py-16 sm:py-20">
+    <section className="section-shell py-16 sm:py-20 cv-auto">
       <SectionHeading
         eyebrow={t(locale, "section.latest.subtitle")}
         title={t(locale, "section.latest.title")}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { channel } from "@/lib/content";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, personStructuredData } from "@/lib/seo";
 import { isLocale, t, type Locale } from "@/lib/i18n";
 import { Hero } from "@/components/sections/hero";
 import { FeaturedVideos } from "@/components/sections/featured-videos";
@@ -32,21 +32,7 @@ export default async function HomePage({ params }: PageProps) {
   if (!isLocale(raw)) notFound();
   const locale = raw;
 
-  const personJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: channel.name.en,
-    alternateName: channel.name.ar,
-    url: channel.url,
-    image: channel.avatar,
-    description: channel.descriptionEn,
-    sameAs: [channel.url],
-    interactionStatistic: {
-      "@type": "InteractionCounter",
-      interactionType: "https://schema.org/SubscribeAction",
-      userInteractionCount: channel.subscribers,
-    },
-  };
+  const personJsonLd = personStructuredData();
 
   return (
     <>

@@ -1,8 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useTheme } from "next-themes";
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "@/components/ui/icons";
 import { t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -17,15 +16,18 @@ export function ThemeToggle({
   showLabel = false,
   className,
 }: ThemeToggleProps) {
-  const { resolvedTheme, setTheme } = useTheme();
   const label = t(locale, "theme.toggle");
 
   const toggle = () => {
-    const isDark =
-      resolvedTheme === "dark" ||
-      (resolvedTheme == null &&
-        document.documentElement.classList.contains("dark"));
-    setTheme(isDark ? "light" : "dark");
+    const root = document.documentElement;
+    const next = root.classList.contains("dark") ? "light" : "dark";
+    root.classList.toggle("dark", next === "dark");
+    root.style.colorScheme = next;
+    try {
+      window.localStorage.setItem("theme", next);
+    } catch {
+      /* storage can be unavailable in private modes */
+    }
   };
 
   return (
@@ -36,8 +38,8 @@ export function ThemeToggle({
       title={label}
       onClick={toggle}
       className={cn(
-        "glass-pill inline-flex h-10 items-center justify-center gap-2 px-3 text-sm font-medium text-foreground transition-colors hover:bg-[color:var(--glass-highlight)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        !showLabel && "w-10 px-0",
+        "glass-pill inline-flex h-11 min-w-11 items-center justify-center gap-2 px-3 text-sm font-medium text-foreground transition-colors hover:bg-[color:var(--glass-highlight)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        !showLabel && "w-11 px-0",
         className,
       )}
     >

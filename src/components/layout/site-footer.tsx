@@ -20,6 +20,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               alt=""
               width={44}
               height={44}
+              sizes="44px"
               className="size-11 rounded-full border border-border object-cover"
             />
             <span className="font-display text-xl font-bold">

@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import { Aref_Ruqaa, Fraunces, IBM_Plex_Sans_Arabic } from "next/font/google";
-import { Providers } from "@/components/providers";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { dir, isLocale, locales, t } from "@/lib/i18n";
@@ -14,12 +13,13 @@ const arefRuqaa = Aref_Ruqaa({
   subsets: ["arabic"],
   weight: ["700"],
   variable: "--font-ar-display",
-  display: "fallback",
+  display: "swap",
+  preload: true,
 });
 
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "600"],
   variable: "--font-body",
   display: "swap",
   preload: false,
@@ -28,7 +28,7 @@ const plexArabic = IBM_Plex_Sans_Arabic({
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-en-display",
-  display: "fallback",
+  display: "swap",
   preload: false,
 });
 
@@ -81,16 +81,14 @@ export default async function LocaleLayout({
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: themeScript }}
         />
-        <Providers>
-          <a href="#main" className="skip-link">
-            {t(locale, "nav.skip")}
-          </a>
-          <SiteHeader locale={locale} />
-          <main id="main" tabIndex={-1}>
-            {children}
-          </main>
-          <SiteFooter locale={locale} />
-        </Providers>
+        <a href="#main" className="skip-link">
+          {t(locale, "nav.skip")}
+        </a>
+        <SiteHeader locale={locale} />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <SiteFooter locale={locale} />
       </body>
     </html>
   );
