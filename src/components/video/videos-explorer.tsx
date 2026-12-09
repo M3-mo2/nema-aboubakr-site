@@ -2,12 +2,7 @@
 
 import * as React from "react";
 import { Search, X } from "@/components/ui/icons";
-import {
-  channel,
-  filterByTheme,
-  searchVideos,
-  type Video,
-} from "@/lib/content";
+import { filterByTheme, searchVideos, type Video } from "@/lib/video";
 import { themeMessageKey, t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -18,20 +13,31 @@ const PAGE_SIZE = 24;
 interface VideosExplorerProps {
   videos: Video[];
   locale: Locale;
-  initialTheme?: string;
+  themes: string[];
+  channelUrl: string;
 }
 
 export function VideosExplorer({
   videos,
   locale,
-  initialTheme = "",
+  themes,
+  channelUrl,
 }: VideosExplorerProps) {
-  const themes = channel.themes;
   const [query, setQuery] = React.useState("");
-  const [theme, setTheme] = React.useState(
-    themes.includes(initialTheme) ? initialTheme : "",
-  );
+  const [themeOverride, setThemeOverride] = React.useState<string | null>(null);
   const [visible, setVisible] = React.useState(PAGE_SIZE);
+
+  // Read `?theme=` from the URL without making the route dynamic and without a
+  // setState-in-effect cascade.
+  const requestedTheme = React.useSyncExternalStore(
+    React.useCallback(() => () => {}, []),
+    () =>
+      new URLSearchParams(window.location.search).get("theme") ?? "",
+    () => "",
+  );
+  const theme =
+    themeOverride ??
+    (themes.includes(requestedTheme) ? requestedTheme : "");
 
   const updateQuery = (value: string) => {
     setQuery(value);
@@ -39,7 +45,7 @@ export function VideosExplorer({
   };
 
   const updateTheme = (value: string) => {
-    setTheme(value);
+    setThemeOverride(value);
     setVisible(PAGE_SIZE);
   };
 
@@ -50,7 +56,7 @@ export function VideosExplorer({
 
   const shown = filtered.slice(0, visible);
   const hasFilters = query.length > 0 || theme.length > 0;
-  const channelSearch = `${channel.url}/search?query=${encodeURIComponent(
+  const channelSearch = `${channelUrl}/search?query=${encodeURIComponent(
     query || theme || "",
   )}`;
 
@@ -144,7 +150,7 @@ export function VideosExplorer({
                 type="button"
                 onClick={() => {
                   setQuery("");
-                  setTheme("");
+                  setThemeOverride(null);
                   setVisible(PAGE_SIZE);
                 }}
                 className="text-sm font-medium text-primary underline-offset-4 hover:underline"

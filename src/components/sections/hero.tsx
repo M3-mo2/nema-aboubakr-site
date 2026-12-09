@@ -12,6 +12,7 @@ import { localePath, t, type Locale } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { VideoThumbnail } from "@/components/video/video-thumbnail";
+import { IntentLink } from "@/components/video/intent-link";
 
 const MONTAGE_ROTATION = ["-rotate-3", "rotate-0", "rotate-3"];
 
@@ -53,6 +54,8 @@ export function Hero({ locale }: { locale: Locale }) {
           fill
           sizes="100vw"
           priority
+          fetchPriority="high"
+          quality={60}
           aria-hidden="true"
           className="object-cover object-center opacity-80 dark:opacity-55 md:opacity-25 md:dark:opacity-20"
         />
@@ -123,7 +126,7 @@ export function Hero({ locale }: { locale: Locale }) {
             className="mt-5 flex items-center sm:mt-6"
           >
             {montage.map((video, index) => (
-              <Link
+              <IntentLink
                 key={video.id}
                 href={localePath(locale, `/videos/${video.id}`)}
                 aria-label={videoTitle(video, locale)}
@@ -148,7 +151,7 @@ export function Hero({ locale }: { locale: Locale }) {
                 <span className="absolute inset-x-2 bottom-1.5 line-clamp-2 text-[10px] font-medium leading-tight text-white">
                   {videoTitle(video, locale)}
                 </span>
-              </Link>
+              </IntentLink>
             ))}
           </div>
 

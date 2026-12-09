@@ -2,35 +2,12 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { notFound } from "next/navigation";
-import { Aref_Ruqaa, Fraunces, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { dir, isLocale, locales, t } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/seo";
 import "../globals.css";
-
-const arefRuqaa = Aref_Ruqaa({
-  subsets: ["arabic"],
-  weight: ["700"],
-  variable: "--font-ar-display",
-  display: "swap",
-  preload: true,
-});
-
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "600"],
-  variable: "--font-body",
-  display: "swap",
-  preload: false,
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-en-display",
-  display: "swap",
-  preload: false,
-});
+import "../fonts.css";
 
 const themeScript = `(function(){try{var s=localStorage.getItem('theme');var d=s==='dark'||((s===null||s==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);var e=document.documentElement;e.classList.toggle('dark',d);e.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
 
@@ -67,15 +44,49 @@ export default async function LocaleLayout({
   const { locale: rawLocale } = await params;
   if (!isLocale(rawLocale)) notFound();
   const locale = rawLocale;
+  const isArabic = locale === "ar";
 
   return (
     <html
       lang={locale}
       dir={dir(locale)}
       suppressHydrationWarning
-      className={`${arefRuqaa.variable} ${plexArabic.variable} ${fraunces.variable}`}
     >
       <body>
+        <link rel="preconnect" href="https://i.ytimg.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://i.ytimg.com" />
+        <link
+          rel="preconnect"
+          href="https://yt3.googleusercontent.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://yt3.googleusercontent.com" />
+        {isArabic ? (
+          <>
+            <link
+              rel="preload"
+              as="font"
+              type="font/woff2"
+              href="/fonts/aref-ruqaa-arabic-700.woff2"
+              crossOrigin="anonymous"
+            />
+            <link
+              rel="preload"
+              as="font"
+              type="font/woff2"
+              href="/fonts/plex-arabic-400.woff2"
+              crossOrigin="anonymous"
+            />
+          </>
+        ) : (
+          <link
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href="/fonts/plex-latin-400.woff2"
+            crossOrigin="anonymous"
+          />
+        )}
         <Script
           id="nema-theme-init"
           strategy="beforeInteractive"

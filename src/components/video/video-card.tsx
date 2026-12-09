@@ -1,13 +1,10 @@
-import Link from "next/link";
 import { Eye, Play } from "@/components/ui/icons";
-import {
-  videoTitle,
-  type Video,
-} from "@/lib/content";
+import { videoTitle, type Video } from "@/lib/video";
 import { formatDate, formatDuration, formatViews } from "@/lib/format";
 import { localePath, t, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { VideoThumbnail } from "@/components/video/video-thumbnail";
+import { IntentLink } from "@/components/video/intent-link";
 
 interface VideoCardProps {
   video: Video;
@@ -33,7 +30,7 @@ export function VideoCard({
         className,
       )}
     >
-      <Link
+      <IntentLink
         href={href}
         aria-label={title}
         className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -43,7 +40,8 @@ export function VideoCard({
             src={video.thumbnail}
             alt=""
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 22vw"
+            quality={60}
             priority={priority}
             loading={priority ? "eager" : "lazy"}
             className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -85,7 +83,7 @@ export function VideoCard({
             </span>
           </div>
         </div>
-      </Link>
+      </IntentLink>
     </article>
   );
 }

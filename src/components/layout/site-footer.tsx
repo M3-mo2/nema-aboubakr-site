@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { YouTubeIcon } from "@/components/ui/youtube-icon";
 import { channel } from "@/lib/content";
-import { localePath, t, type Locale } from "@/lib/i18n";
+import { localePath, otherLocale, t, type Locale } from "@/lib/i18n";
 import { LanguageSwitch } from "@/components/layout/language-switch";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 
@@ -75,8 +75,13 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             {t(locale, "footer.language")} / {t(locale, "footer.theme")}
           </h2>
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <LanguageSwitch locale={locale} showLabel />
-            <ThemeToggle locale={locale} showLabel />
+            <LanguageSwitch
+              locale={locale}
+              label={t(locale, "lang.switch")}
+              targetLabel={t(locale, `lang.${otherLocale(locale)}`)}
+              showLabel
+            />
+            <ThemeToggle label={t(locale, "theme.toggle")} showLabel />
           </div>
         </div>
       </div>

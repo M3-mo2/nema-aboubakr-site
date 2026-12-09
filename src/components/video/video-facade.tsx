@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Play } from "@/components/ui/icons";
-import { videoTitle, type Video } from "@/lib/content";
+import { videoTitle, type Video } from "@/lib/video";
 import { t, type Locale } from "@/lib/i18n";
 import { VideoThumbnail } from "@/components/video/video-thumbnail";
 
@@ -33,6 +33,8 @@ export function VideoFacade({ video, locale }: VideoFacadeProps) {
             alt=""
             fill
             sizes="(max-width: 1024px) 100vw, 60vw"
+            quality={60}
+            fetchPriority="high"
             priority
             className="object-cover"
           />

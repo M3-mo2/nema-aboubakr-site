@@ -21,3 +21,18 @@ export function videoThumbnailCandidates(
 
   return list.filter((value) => value.length > 0);
 }
+
+/**
+ * The smallest reliable YouTube source. `maxresdefault.jpg` is not generated
+ * for every upload (and is ~4× larger), while `hqdefault.jpg` (480×360) is
+ * always present, so the optimizer never has to fall back on a 404.
+ */
+export function preferredThumbnail(
+  src: string | null | undefined,
+): string {
+  const trimmed = src?.trim();
+  if (!trimmed) return "";
+  const match = trimmed.match(/\/vi\/([A-Za-z0-9_-]+)\//);
+  if (match) return `https://i.ytimg.com/vi/${match[1]}/hqdefault.jpg`;
+  return trimmed;
+}

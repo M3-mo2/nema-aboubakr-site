@@ -3,17 +3,20 @@
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Languages } from "@/components/ui/icons";
-import { dir, otherLocale, t, type Locale } from "@/lib/i18n";
-import { cn } from "@/lib/utils";
+import { dir, otherLocale, type Locale } from "@/lib/locale";
 
 interface LanguageSwitchProps {
   locale: Locale;
+  label: string;
+  targetLabel?: string;
   showLabel?: boolean;
   className?: string;
 }
 
 export function LanguageSwitch({
   locale,
+  label,
+  targetLabel,
   showLabel = false,
   className,
 }: LanguageSwitchProps) {
@@ -36,16 +39,18 @@ export function LanguageSwitch({
       type="button"
       data-testid="language-switch"
       onClick={switchLocale}
-      aria-label={`${t(locale, "lang.switch")}: ${t(locale, `lang.${target}`)}`}
-      title={t(locale, "lang.switch")}
-      className={cn(
+      aria-label={label}
+      title={label}
+      className={[
         "glass-pill inline-flex h-11 min-w-11 items-center justify-center gap-2 px-3 text-sm font-medium text-foreground transition-colors hover:bg-[color:var(--glass-highlight)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        !showLabel && "w-11 px-0",
-        className,
-      )}
+        !showLabel ? "w-11 px-0" : "",
+        className ?? "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       <Languages className="size-4" aria-hidden="true" />
-      {showLabel ? <span>{t(locale, `lang.${target}`)}</span> : null}
+      {showLabel ? <span>{targetLabel}</span> : null}
     </button>
   );
 }

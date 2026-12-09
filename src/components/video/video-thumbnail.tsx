@@ -1,8 +1,6 @@
-"use client";
-
-import * as React from "react";
 import Image, { type ImageProps } from "next/image";
-import { videoThumbnailCandidates } from "@/lib/thumbs";
+import { preferredThumbnail } from "@/lib/thumbs";
+import { BLUR_DATA_URL } from "@/lib/blur";
 import { cn } from "@/lib/utils";
 
 type VideoThumbnailProps = Omit<ImageProps, "src" | "alt"> & {
@@ -11,25 +9,23 @@ type VideoThumbnailProps = Omit<ImageProps, "src" | "alt"> & {
 };
 
 /**
- * Renders a video thumbnail and degrades gracefully instead of leaving a
- * broken `src` request behind. An empty/missing thumbnail renders the
- * placeholder immediately; a source that fails to load falls through the
- * candidate list before settling on the same placeholder.
+ * Renders a video thumbnail through the Next.js image optimizer. YouTube's
+ * always-present `hqdefault.jpg` is used instead of `maxresdefault.jpg`, and a
+ * tiny inline blur placeholder covers the gap before the optimized image
+ * arrives. This is a server component on every page except the video facade,
+ * where it is only part of the click-to-play player.
  */
 export function VideoThumbnail({
   src,
   alt,
   className,
   fill,
+  quality = 60,
   ...props
 }: VideoThumbnailProps) {
-  const candidates = React.useMemo(
-    () => videoThumbnailCandidates(src),
-    [src],
-  );
-  const [index, setIndex] = React.useState(0);
+  const source = preferredThumbnail(src);
 
-  if (candidates.length === 0 || index >= candidates.length) {
+  if (!source) {
     return (
       <span
         data-testid="thumbnail-placeholder"
@@ -58,10 +54,12 @@ export function VideoThumbnail({
     <Image
       {...props}
       fill={fill}
-      src={candidates[index]}
+      src={source}
       alt={alt}
+      quality={quality}
+      placeholder="blur"
+      blurDataURL={BLUR_DATA_URL}
       className={className}
-      onError={() => setIndex((value) => value + 1)}
     />
   );
 }

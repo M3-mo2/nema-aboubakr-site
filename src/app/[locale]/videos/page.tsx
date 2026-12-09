@@ -7,7 +7,6 @@ import { VideosExplorer } from "@/components/video/videos-explorer";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ theme?: string | string[] }>;
 };
 
 export async function generateMetadata({
@@ -24,12 +23,10 @@ export async function generateMetadata({
   });
 }
 
-export default async function VideosPage({ params, searchParams }: PageProps) {
+export default async function VideosPage({ params }: PageProps) {
   const { locale: raw } = await params;
   if (!isLocale(raw)) notFound();
   const locale = raw;
-  const { theme } = await searchParams;
-  const initialTheme = typeof theme === "string" ? theme : "";
 
   return (
     <div className="section-shell py-12 sm:py-16">
@@ -44,7 +41,8 @@ export default async function VideosPage({ params, searchParams }: PageProps) {
       <VideosExplorer
         videos={videos}
         locale={locale}
-        initialTheme={initialTheme}
+        themes={channel.themes}
+        channelUrl={channel.url}
       />
     </div>
   );
