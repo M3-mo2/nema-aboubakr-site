@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import { channel, videos } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { isLocale, t, type Locale } from "@/lib/i18n";
-import { VideosExplorer } from "@/components/video/videos-explorer";
+
+const VideosExplorer = dynamic(() =>
+  import("@/components/video/videos-explorer").then(
+    (module) => module.VideosExplorer,
+  ),
+);
 
 type PageProps = {
   params: Promise<{ locale: string }>;

@@ -1,6 +1,5 @@
 import Image, { type ImageProps } from "next/image";
 import { preferredThumbnail } from "@/lib/thumbs";
-import { BLUR_DATA_URL } from "@/lib/blur";
 import { cn } from "@/lib/utils";
 
 type VideoThumbnailProps = Omit<ImageProps, "src" | "alt"> & {
@@ -10,10 +9,10 @@ type VideoThumbnailProps = Omit<ImageProps, "src" | "alt"> & {
 
 /**
  * Renders a video thumbnail through the Next.js image optimizer. YouTube's
- * always-present `hqdefault.jpg` is used instead of `maxresdefault.jpg`, and a
- * tiny inline blur placeholder covers the gap before the optimized image
- * arrives. This is a server component on every page except the video facade,
- * where it is only part of the click-to-play player.
+ * always-present `hqdefault.jpg` is used instead of `maxresdefault.jpg`. The
+ * parent reserves the aspect ratio, so no blur placeholder is needed: the
+ * inline SVG blur Next generates for `placeholder="blur"` cost ~500 ms of
+ * layout/paint under 4x CPU throttling on the home route.
  */
 export function VideoThumbnail({
   src,
@@ -57,8 +56,6 @@ export function VideoThumbnail({
       src={source}
       alt={alt}
       quality={quality}
-      placeholder="blur"
-      blurDataURL={BLUR_DATA_URL}
       className={className}
     />
   );

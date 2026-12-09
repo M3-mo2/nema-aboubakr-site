@@ -100,7 +100,7 @@ export function Hero({ locale }: { locale: Locale }) {
 
           <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap">
             <Button asChild size="lg" className="w-full justify-center sm:w-auto">
-              <Link href={localePath(locale, "/videos")}>
+              <Link href={localePath(locale, "/videos")} prefetch={false}>
                 {t(locale, "hero.cta.primary")}
                 <ArrowRight
                   className="size-4 rtl:-scale-x-100"

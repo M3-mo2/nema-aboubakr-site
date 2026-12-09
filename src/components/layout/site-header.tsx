@@ -8,7 +8,6 @@ import { LanguageSwitch } from "@/components/layout/language-switch";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { DesktopNav } from "@/components/layout/desktop-nav";
 import { MobileMenu } from "@/components/layout/mobile-menu";
-import { HeaderScroll } from "@/components/layout/header-scroll";
 
 const channel = channelData;
 
@@ -30,10 +29,10 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       data-testid="site-header"
       className="glass sticky top-0 z-50 border-x-0 border-t-0 border-b transition-[height] duration-300 ease-out h-16"
     >
-      <HeaderScroll />
       <div className="section-shell flex h-full items-center justify-between gap-3">
         <Link
           href={localePath(locale)}
+          prefetch={false}
           className="flex items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <Image

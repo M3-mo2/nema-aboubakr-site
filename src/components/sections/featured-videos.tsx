@@ -7,7 +7,7 @@ export function FeaturedVideos({ locale }: { locale: Locale }) {
   const featured = featuredVideos();
 
   return (
-    <section className="section-shell py-16 sm:py-20">
+    <section className="section-shell py-16 sm:py-20 cv-auto">
       <SectionHeading
         eyebrow={t(locale, "section.featured.subtitle")}
         title={t(locale, "section.featured.title")}

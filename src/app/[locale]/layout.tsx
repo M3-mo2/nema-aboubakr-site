@@ -9,7 +9,9 @@ import { SITE_URL } from "@/lib/seo";
 import "../globals.css";
 import "../fonts.css";
 
-const themeScript = `(function(){try{var s=localStorage.getItem('theme');var d=s==='dark'||((s===null||s==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);var e=document.documentElement;e.classList.toggle('dark',d);e.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
+const themeScript = `(function(){try{var s=localStorage.getItem('theme');var d=s==='dark'||((s===null||s==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);var e=document.documentElement;e.classList.toggle('dark',d);e.style.colorScheme=d?'dark':'light';}catch(e){}
+function header(){var h=document.querySelector('[data-testid="site-header"]');if(!h)return;var on=function(){h.dataset.scrolled=window.scrollY>24?'true':'false';};on();window.addEventListener('scroll',on,{passive:true});}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',header,{once:true});}else{header();}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -77,15 +79,38 @@ export default async function LocaleLayout({
               href="/fonts/plex-arabic-400.woff2"
               crossOrigin="anonymous"
             />
+            <link
+              rel="preload"
+              as="font"
+              type="font/woff2"
+              href="/fonts/aref-ruqaa-latin-700.woff2"
+              crossOrigin="anonymous"
+            />
+            <link
+              rel="preload"
+              as="font"
+              type="font/woff2"
+              href="/fonts/plex-latin-400.woff2"
+              crossOrigin="anonymous"
+            />
           </>
         ) : (
-          <link
-            rel="preload"
-            as="font"
-            type="font/woff2"
-            href="/fonts/plex-latin-400.woff2"
-            crossOrigin="anonymous"
-          />
+          <>
+            <link
+              rel="preload"
+              as="font"
+              type="font/woff2"
+              href="/fonts/plex-latin-400.woff2"
+              crossOrigin="anonymous"
+            />
+            <link
+              rel="preload"
+              as="font"
+              type="font/woff2"
+              href="/fonts/plex-latin-600.woff2"
+              crossOrigin="anonymous"
+            />
+          </>
         )}
         <Script
           id="nema-theme-init"

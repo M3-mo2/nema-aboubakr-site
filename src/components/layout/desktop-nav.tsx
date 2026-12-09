@@ -28,6 +28,7 @@ export function DesktopNav({
           <Link
             key={item.href}
             href={item.href}
+            prefetch={false}
             aria-current={active ? "page" : undefined}
             className={[
               "rounded-full px-4 py-2 text-sm font-medium transition-colors hover:bg-secondary/70",
